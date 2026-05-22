@@ -12,6 +12,7 @@ interface ProviderSelectorProps {
 const PROVIDER_ICONS: Record<LLMProvider, string> = {
   openai: "⬛",
   mistral: "🟠",
+  anthropic: "🟣",
 }
 
 export function ProviderSelector({ value, onChange, disabled }: ProviderSelectorProps) {

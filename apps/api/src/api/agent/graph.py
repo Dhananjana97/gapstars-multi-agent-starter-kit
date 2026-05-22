@@ -49,6 +49,20 @@ def build_llm(provider: LLMProvider | None = None) -> BaseChatModel:
             streaming=True,
         )
 
+    if resolved == "anthropic":
+        if not settings.anthropic_api_key:
+            raise ValueError(
+                "ANTHROPIC_API_KEY is not configured. "
+                "Set it in your .env file to use the Anthropic provider."
+            )
+        from langchain_anthropic import ChatAnthropic
+
+        return ChatAnthropic(
+            model=settings.anthropic_model,
+            api_key=settings.anthropic_api_key,
+            streaming=True,
+        )
+
     raise ValueError(f"Unknown LLM provider: {resolved!r}")
 
 

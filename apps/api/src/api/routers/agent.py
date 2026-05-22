@@ -31,7 +31,7 @@ class ChatRequest(BaseModel):
         default=None,
         description=(
             "LLM provider to use for this request. "
-            "One of 'openai' or 'mistral'. "
+            "One of 'openai', 'mistral', or 'anthropic'. "
             "Defaults to the server's LLM_PROVIDER env var."
         ),
     )

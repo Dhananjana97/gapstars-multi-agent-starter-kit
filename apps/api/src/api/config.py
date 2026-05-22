@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-LLMProvider = Literal["openai", "mistral"]
+LLMProvider = Literal["openai", "mistral", "anthropic"]
 
 
 class Settings(BaseSettings):
@@ -27,6 +27,10 @@ class Settings(BaseSettings):
     # ── Mistral ───────────────────────────────────────────────────────────────
     mistral_api_key: str = ""
     mistral_model: str = "mistral-small-latest"
+
+    # ── Anthropic ─────────────────────────────────────────────────────────────
+    anthropic_api_key: str = ""
+    anthropic_model: str = "claude-sonnet-4-6"
 
     # ── Postgres ──────────────────────────────────────────────────────────────
     database_url: str = "postgresql://postgres:postgres@localhost:5432/multiagent"
